@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>招商赋能数据规划看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 顶部标题区 -->
+  <header class="top-header">
+    <div class="header-left">
+      <h1 class="header-title">招商赋能数据规划看板</h1>
+      <p class="header-subtitle">渠道结构 · 区域现状 · 招商缺口 · 质量建议</p>
+    </div>
+    <div class="header-right">
+      <button class="header-btn btn-import" id="btn-import">导入数据</button>
+      <button class="header-btn btn-export" id="btn-export">导出数据</button>
+      <button class="header-btn btn-restore" id="btn-restore">恢复样例数据</button>
+      <input type="file" id="import-file" accept=".json" style="display:none">
+    </div>
+  </header>
+
+  <!-- 全局筛选条 -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label class="filter-label">分类口径</label>
+      <select class="filter-select" id="filter-category">
+        <option value="geography">地理区划</option>
+        <option value="company">区域公司</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">查看范围</label>
+      <select class="filter-select" id="filter-scope">
+        <option value="全国">全国</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 主体区域 -->
+  <div class="main-layout">
+    <!-- 左侧看板 -->
+    <div class="left-panel">
+
+      <!-- 模块一：经营总览 KPI -->
+      <section class="card kpi-section">
+        <h2 class="section-title">经营总览 KPI</h2>
+        <div class="kpi-scope-info">当前范围：<span id="kpi-scope-label">全国汇总</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-item kpi-primary">
+            <div class="kpi-label">26年发货目标 (MW)</div>
+            <div class="kpi-value" id="kpi-target">0</div>
+          </div>
+          <div class="kpi-item kpi-success">
+            <div class="kpi-label">26年已达成 (MW)</div>
+            <div class="kpi-value" id="kpi-achieved">0</div>
+            <div class="kpi-sub" id="kpi-achievement-rate">0%</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">区域现有总商数</div>
+            <div class="kpi-value" id="kpi-biz-count">0</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">商均发货 (MW)</div>
+            <div class="kpi-value" id="kpi-avg">0</div>
+          </div>
+          <div class="kpi-item kpi-accent">
+            <div class="kpi-label">已完成招商（一级商）</div>
+            <div class="kpi-value" id="kpi-recruit">0</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">可接入容量 (MW)</div>
+            <div class="kpi-value" id="kpi-capacity">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块二：招商数据总览 -->
+      <section class="card">
+        <h2 class="section-title">招商数据总览</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>范围</th>
+                <th>发货目标(MW)</th>
+                <th>已达成(MW)</th>
+                <th>现有商数</th>
+                <th>商均发货</th>
+                <th>已完成招商</th>
+                <th>可接入容量</th>
+                <th>市占率%</th>
+                <th>缺口总数</th>
+                <th>大商</th>
+                <th>强商</th>
+                <th>小商</th>
+                <th>启动判断</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 模块三：结构健康度分析 -->
+      <section class="card">
+        <h2 class="section-title">结构健康度分析</h2>
+        <div class="health-chart-container" id="health-chart"></div>
+      </section>
+
+      <!-- 模块四：招商缺口热力图 -->
+      <section class="card">
+        <h2 class="section-title">招商缺口热力图</h2>
+        <div class="gap-heatmap-section">
+          <div class="geo-heatmap-grid" id="geo-heatmap"></div>
+          <div class="company-heatmap-list" id="company-heatmap"></div>
+        </div>
+      </section>
+
+      <!-- 招商缺口 TOP10 -->
+      <section class="card">
+        <h2 class="section-title">招商缺口 TOP10</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>区域名称</th>
+                <th>所属大区</th>
+                <th>缺口数量</th>
+              </tr>
+            </thead>
+            <tbody id="top10-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- 右侧 AI 分析中心 -->
+    <aside class="right-panel">
+      <div class="ai-panel-sticky">
+        <div class="ai-panel-header">
+          <h2 class="ai-panel-title">AI 招商分析中心</h2>
+          <p class="ai-panel-desc">随筛选条件自动更新建议</p>
+        </div>
+        <div class="ai-cards-container" id="ai-cards"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
